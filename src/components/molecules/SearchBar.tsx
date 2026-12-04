@@ -3,10 +3,11 @@ import { Icon } from '../atoms/Icon';
 
 interface SearchBarProps {
   query: string;
+  disabled?: boolean;
   onQueryChange: (query: string) => void;
 }
 
-export function SearchBar({ query, onQueryChange }: SearchBarProps): JSX.Element {
+export function SearchBar({ query, disabled, onQueryChange }: SearchBarProps): JSX.Element {
   function handleChange(event: ChangeEvent<HTMLInputElement>): void {
     onQueryChange(event.currentTarget.value);
   }
@@ -16,7 +17,7 @@ export function SearchBar({ query, onQueryChange }: SearchBarProps): JSX.Element
       <label htmlFor="country-query">Buscar país</label>
       <div className="search-control">
         <Icon name="search" />
-        <input id="country-query" className="input" type="search" placeholder="Escriba el nombre de un país" autoComplete="off" value={query} onChange={handleChange} />
+        <input id="country-query" className="input" type="search" placeholder="Escriba el nombre de un país" autoComplete="off" value={query} disabled={disabled} onChange={handleChange} />
       </div>
     </div>
   );
