@@ -1,10 +1,14 @@
-import { fetchCountries } from '../api/countries';
-import type { Country } from '../types/country';
-import type { AsyncResource } from '../types/async-state';
-import { useAsyncResource } from './useAsyncResource';
+import { useContext } from "react";
+import { CountriesContext } from "../context/countries-context";
+import type { CountriesContextValue } from "../context/countries-context";
 
-export interface UseCountriesResult extends AsyncResource<Country[]> {}
+export interface UseCountriesResult extends CountriesContextValue {}
 
 export function useCountries(): UseCountriesResult {
-  return useAsyncResource<Country[]>(fetchCountries);
+  const context = useContext(CountriesContext);
+  if (!context)
+    throw new Error(
+      "useCountries debe utilizarse dentro de CountriesProvider.",
+    );
+  return context;
 }
