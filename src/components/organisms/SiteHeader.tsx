@@ -20,9 +20,25 @@ export function SiteHeader() {
     }
   }
 
-  return <header className="site-header" onKeyDown={handleKeyDown}><div className="shell header-inner">
-    <Link className="brand" to="/" onClick={() => setIsMenuOpen(false)}><Icon name="globe" /><span>Explorer App</span></Link>
-    <Button variant="menu" className="menu-toggle" aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={isMenuOpen} aria-controls="primary-navigation" onClick={() => setIsMenuOpen((open) => !open)}><Icon name={isMenuOpen ? 'close' : 'menu'} /></Button>
-    <Navigation items={items} isOpen={isMenuOpen} onNavigate={() => setIsMenuOpen(false)} />
-  </div></header>;
+  return (
+    <header className="site-header" onKeyDown={handleKeyDown}>
+      <div className="shell header-inner">
+        <Link className="brand" to="/" onClick={() => setIsMenuOpen(false)}>
+          <Icon name="globe" />
+          <span>Explorer App</span>
+        </Link>
+        <Button
+          variant="menu"
+          className="menu-toggle"
+          aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <Icon name={isMenuOpen ? 'close' : 'menu'} />
+        </Button>
+        <Navigation items={items} isOpen={isMenuOpen} onNavigate={() => setIsMenuOpen(false)} />
+      </div>
+    </header>
+  );
 }

@@ -40,5 +40,14 @@ export function useSearch(countries: Country[]): UseSearchResult {
     setRegionValue('');
   }
 
-  return { query, region, visibleCountries: hasFilters ? filtered : filtered.slice(0, 8), total: filtered.length, hasFilters, setQuery, setRegion, reset };
+  return {
+    query,
+    region,
+    visibleCountries: hasFilters ? filtered : filtered.slice(0, 8),
+    total: filtered.length,
+    hasFilters,
+    setQuery,
+    setRegion,
+    reset,
+  };
 }

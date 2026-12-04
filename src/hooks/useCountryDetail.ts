@@ -7,6 +7,9 @@ import { useAsyncResource } from './useAsyncResource';
 export interface UseCountryDetailResult extends AsyncResource<CountryDetail> {}
 
 export function useCountryDetail(code: string | undefined): UseCountryDetailResult {
-  const request = useCallback((signal: AbortSignal) => fetchCountryByCode(code ?? '', signal), [code]);
+  const request = useCallback(
+    (signal: AbortSignal) => fetchCountryByCode(code ?? '', signal),
+    [code],
+  );
   return useAsyncResource<CountryDetail>(request);
 }

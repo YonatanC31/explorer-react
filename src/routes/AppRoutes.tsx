@@ -6,9 +6,13 @@ import { CountryDetailPage } from '../pages/CountryDetailPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
 export function AppRoutes(props: HomePageProps) {
-  return <Routes><Route element={<AppLayout />}>
-    <Route index element={<HomePage {...props} />} />
-    <Route path="country/:code" element={<CountryDetailPage />} />
-    <Route path="*" element={<NotFoundPage />} />
-  </Route></Routes>;
+  return (
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage {...props} />} />
+        <Route path="country/:code" element={<CountryDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
 }
