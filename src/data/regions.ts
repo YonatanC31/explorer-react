@@ -4,6 +4,7 @@ export const regionLabels: Readonly<Record<string, string>> = {
   Asia: 'Asia',
   Europe: 'Europa',
   Oceania: 'Oceanía',
+  Antarctic: 'Antártida',
 };
 
 export const regionOptions = [
