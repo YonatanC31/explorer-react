@@ -11,7 +11,10 @@ function RoutedContent() {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : null;
-      if (target) target.scrollIntoView();
+      if (target) {
+        target.scrollIntoView();
+        target.focus({ preventScroll: true });
+      }
       else {
         window.scrollTo(0, 0);
         document.getElementById("main-content")?.focus({ preventScroll: true });
