@@ -36,6 +36,7 @@ export function Header({
       </div>
       <form
         id="filtros"
+        tabIndex={-1}
         className="filter-bar"
         role="search"
         aria-label="Buscar y filtrar países"

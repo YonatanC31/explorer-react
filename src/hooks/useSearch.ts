@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import type { Country } from '../types/country';
-import { filterCountries } from '../utils/filter';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Country } from "../types/country";
+import { filterCountries } from "../utils/filter";
 
 export interface UseSearchResult {
   query: string;
@@ -14,9 +14,9 @@ export interface UseSearchResult {
 }
 
 export function useSearch(countries: Country[]): UseSearchResult {
-  const [query, setQuery] = useState('');
-  const [appliedQuery, setAppliedQuery] = useState('');
-  const [region, setRegionValue] = useState('');
+  const [query, setQuery] = useState("");
+  const [appliedQuery, setAppliedQuery] = useState("");
+  const [region, setRegionValue] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
@@ -24,26 +24,36 @@ export function useSearch(countries: Country[]): UseSearchResult {
     return () => clearTimeout(timer.current);
   }, [query]);
 
-  const filtered = filterCountries(countries, appliedQuery, region);
-  const hasFilters = appliedQuery.trim() !== '' || region !== '';
+  const filtered = useMemo(
+    () => filterCountries(countries, appliedQuery, region),
+    [countries, appliedQuery, region],
+  );
+  const hasFilters = appliedQuery.trim() !== "" || region !== "";
+  const visibleCountries = useMemo(
+    () => (hasFilters ? filtered : filtered.slice(0, 8)),
+    [filtered, hasFilters],
+  );
 
-  function setRegion(value: string): void {
-    clearTimeout(timer.current);
-    setAppliedQuery(query);
-    setRegionValue(value);
-  }
+  const setRegion = useCallback(
+    (value: string): void => {
+      clearTimeout(timer.current);
+      setAppliedQuery(query);
+      setRegionValue(value);
+    },
+    [query],
+  );
 
-  function reset(): void {
+  const reset = useCallback((): void => {
     clearTimeout(timer.current);
-    setQuery('');
-    setAppliedQuery('');
-    setRegionValue('');
-  }
+    setQuery("");
+    setAppliedQuery("");
+    setRegionValue("");
+  }, []);
 
   return {
     query,
     region,
-    visibleCountries: hasFilters ? filtered : filtered.slice(0, 8),
+    visibleCountries,
     total: filtered.length,
     hasFilters,
     setQuery,
