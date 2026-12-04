@@ -64,7 +64,16 @@ Lint y build completados. Se ejecutaron 16 comprobaciones funcionales en una cop
 
 - [Pull Request del laboratorio](https://github.com/YonatanC31/explorer-react/pull/1).
 - [Comprobaciones, observaciones y autoevaluación](./evidencias/verificacion.md).
-- **Vercel:** pendiente de completar el acceso para publicar.
-- **Capturas actuales y Lighthouse sobre la URL publicada:** pendientes de incorporar.
+- [Aplicación publicada en Vercel](https://explorer-react-lab3.vercel.app/).
+- Capturas en móvil: [listado](./evidencias/listado-movil.png) y [detalle](./evidencias/detalle-movil.png).
+- [Informe inicial de Lighthouse, modo móvil](./evidencias/lighthouse-mobile.json): rendimiento **99**, accesibilidad **100** y buenas prácticas **100**. Medido el 3 de diciembre de 2026.
+
+Listado y detalle en escritorio:
+
+![Listado de países](./evidencias/listado-escritorio.png)
+
+![Detalle de El Salvador](./evidencias/detalle-escritorio.png)
+
+La URL de detalle se abrió y recargó correctamente en Vercel. Queda como mejora posterior servir un `robots.txt` propio; la auditoría inicial identifica que esa ruta devuelve HTML.
 
 En Canvas se entregan los enlaces de GitHub y Vercel, la referencia del commit de cierre y una síntesis de las comprobaciones y aspectos pendientes.

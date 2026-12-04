@@ -7,20 +7,29 @@ Fecha de revisión: 3 de diciembre de 2026. Punto de partida: `26a7239`, corresp
 | Comprobación | Resultado | Evidencia y observación |
 | --- | --- | --- |
 | Listado y datos | Cumple en las pruebas funcionales | Se validaron 250 registros con código único y 250 banderas locales; se muestran ocho países al inicio. |
-| Búsqueda y región | Cumple en las pruebas funcionales | Se combinan los criterios, se conserva el otro control y se recupera el listado al limpiar. |
+| Búsqueda y región | Cumple | Pruebas funcionales y revisión en Vercel: `salvador` combinado con América devuelve El Salvador. |
 | Debounce | Cumple en las pruebas funcionales | No cambia el listado a los 299 ms; se actualiza a los 300 ms de la última entrada. La región se aplica inmediatamente. |
 | Carga | Cumple en las pruebas funcionales | Se muestra el mensaje y se deshabilitan los filtros mientras la petición está pendiente. |
 | Vacío | Cumple en las pruebas funcionales | Se distinguen la fuente sin registros y la búsqueda sin coincidencias. Restablecer filtros recupera el listado inicial. |
 | Error y reintento | Cumple en las pruebas funcionales | Se comprobaron HTTP 503, JSON inválido y red; un nuevo intento retira el error y presenta los resultados. |
-| Navegación y detalle | Cumple en las pruebas funcionales | Desde El Salvador se llega a `/country/SV`; desde GTM se llega a `/country/GT` y se muestra Guatemala. El historial conserva los filtros. |
+| Navegación y detalle | Cumple | Se revisó en Vercel la tarjeta de El Salvador, su detalle y GTM → `/country/GT`, que muestra Guatemala. Las pruebas verificaron historial y conservación de filtros sin recargar. |
 | Parámetro y casos especiales | Cumple en las pruebas funcionales | Japan muestra ausencia de fronteras; ZZ muestra una respuesta comprensible; el código se normaliza a mayúsculas. |
 | Limpieza de efectos | Cumple en las pruebas funcionales | Al cambiar el código se cancela la señal anterior y se descarta su respuesta tardía. Al desmontar se cancela la petición vigente. |
 | Campos ausentes | Cumple en las pruebas funcionales | Se verificaron valores opcionales/null, capital vacía, población cero y alternativas del formato. |
-| Diseño adaptable | Requiere evidencia visual actual | El listado y el detalle tienen distribución adaptable; falta incorporar las capturas de esta revisión. |
-| URL directa y recarga publicadas | Pendiente | Debe comprobarse sobre la URL definitiva de Vercel. Se incluyó la configuración de rutas SPA. |
+| Diseño adaptable | Cumple | Brave: móvil de 425 × 864 y escritorio de 1280 × 900, sin desbordamiento horizontal visible. Listado con una/cuatro columnas y detalle vertical/lateral. Temas claro y oscuro revisados. |
+| Menú y controles | Cumple | Se comprobó apertura del menú móvil, cierre con Escape, etiquetas visibles y foco de búsqueda. Lighthouse no detectó fallos en sus comprobaciones automáticas de accesibilidad. |
+| URL directa y recarga publicadas | Cumple | Se recargó `https://explorer-react-lab3.vercel.app/country/SV` en Brave y volvió a mostrar El Salvador; tanto HTML como JSON públicos respondieron HTTP 200. |
 | Calidad y ejecución | Cumple | `pnpm run lint` y `pnpm run build` finalizaron correctamente. Las 16 comprobaciones se ejecutaron en una copia temporal. |
 
-Las comprobaciones automatizadas cubren API, hooks y composición con React Router. Las capturas, el despliegue y la auditoría publicada se registrarán por separado; no se consideran realizados por la existencia de una prueba de componentes.
+Las 16 comprobaciones automatizadas cubren API, hooks y composición con React Router. La revisión visual y Lighthouse se realizaron por separado sobre la aplicación publicada. El JavaScript publicado se comparó con el build local y coincide byte por byte (`index-CU2QyiwS.js`, 179 992 bytes).
+
+## Capturas
+
+- Escritorio, tema claro: [listado](./listado-escritorio.png).
+- Escritorio, tema oscuro: [detalle](./detalle-escritorio.png).
+- Móvil, tema oscuro: [listado](./listado-movil.png) y [detalle](./detalle-movil.png).
+
+Se capturó la página desde las herramientas de Brave, sin incluir otras pestañas ni datos de la cuenta.
 
 ## Refactor realizado
 
@@ -38,14 +47,30 @@ Valoración redactada con apoyo, para revisión del estudiante antes de entregar
 | Gestiono formularios controlados y ubico el estado | Lo realizo con apoyo | useSearch administra la búsqueda y la región; Header transmite sus valores y callbacks a los controles. |
 | Comprendo useEffect y separo lógica en hooks | Lo realizo con apoyo | useCountries y useCountryDetail utilizan gestión asíncrona con AbortController y limpieza al cambiar o desmontar. |
 | Implemento rutas y relaciono useParams con el detalle | Lo realizo con apoyo | CountryDetailPage obtiene `code` de `/country/:code` y solicita el país; GTM navega hacia GT. |
-| Documento, verifico y publico los cambios | Lo realizo con apoyo | Se documentaron ejecución, migración y comprobaciones; el código está en una rama y un Pull Request. La publicación definitiva sigue pendiente. |
+| Documento, verifico y publico los cambios | Lo realizo con apoyo | README con ejecución, migración y capturas; Pull Request #1; aplicación publicada en Vercel e informe real de Lighthouse. |
 
 **¿Qué mejora realicé y por qué?** Separé la carga de datos y el formato del detalle para que cada módulo tenga una responsabilidad clara y las páginas sean más sencillas de mantener.
 
-**¿Qué problema sigue pendiente?** Completar la publicación definitiva en Vercel y registrar las capturas y la medición inicial de Lighthouse sobre esa URL.
+**¿Qué problema sigue pendiente?** Agregar un `robots.txt` válido: actualmente esa ruta devuelve HTML por la regla general de la aplicación. No impide consultar los países, pero Lighthouse lo señala en SEO. Se conserva esta medición como referencia antes de las optimizaciones posteriores.
 
 **¿Qué tema necesito practicar antes de avanzar?** La relación entre dependencias y limpieza de useEffect, la cancelación de solicitudes y el uso del parámetro de ruta para consultar el detalle.
 
 ## Medición inicial de Lighthouse
 
-Pendiente de ejecutar sobre la URL publicada. Se registrarán URL, fecha, modo, Performance, Accessibility y Best Practices, junto con el informe y una interpretación de los resultados reales.
+URL: [https://explorer-react-lab3.vercel.app/](https://explorer-react-lab3.vercel.app/). Fecha: **3 de diciembre de 2026, 18:56 CST (El Salvador)**. Lighthouse **13.5.0**, navegación en **móvil**, Moto G Power emulado, desde las herramientas de Brave. Sin advertencias de ejecución.
+
+| Indicador | Resultado |
+| --- | --- |
+| Performance | 99 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO (adicional) | 92 |
+| First Contentful Paint | 1,4 s |
+| Largest Contentful Paint | 1,7 s |
+| Total Blocking Time | 70 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 1,4 s |
+
+[Informe original JSON](./lighthouse-mobile.json), exportado desde Lighthouse. Su fecha interna UTC, `2026-12-04T00:56:16.815Z`, corresponde al 3 de diciembre en El Salvador.
+
+El contenido principal apareció en 1,7 s y no se registraron saltos de diseño. Las comprobaciones automáticas de accesibilidad y buenas prácticas aprobaron; ese resultado se complementa con la revisión manual del menú, los controles y las pantallas. La puntuación SEO baja por `robots.txt`, que devuelve HTML. Las métricas varían según el equipo y la red; esta medición es el punto de partida del laboratorio, no una garantía para todas las visitas.
