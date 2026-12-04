@@ -65,7 +65,9 @@ Lint y build completados. Se ejecutaron 16 comprobaciones funcionales en una cop
 - [Pull Request del laboratorio](https://github.com/YonatanC31/explorer-react/pull/1).
 - [Comprobaciones, observaciones y autoevaluación](./evidencias/verificacion.md).
 - [Aplicación publicada en Vercel](https://explorer-react-lab3.vercel.app/).
+- [Versión entregada: entrega-lab-3](https://github.com/YonatanC31/explorer-react/tree/entrega-lab-3).
 - Capturas en móvil: [listado](./evidencias/listado-movil.png) y [detalle](./evidencias/detalle-movil.png).
+- Estados revisados: [carga](./evidencias/estado-carga.png), [sin resultados](./evidencias/estado-vacio.png) y [error](./evidencias/estado-error.png). El reintento recuperó el listado.
 - [Informe inicial de Lighthouse, modo móvil](./evidencias/lighthouse-mobile.json): rendimiento **99**, accesibilidad **100** y buenas prácticas **100**. Medido el 3 de diciembre de 2026.
 
 Listado y detalle en escritorio:

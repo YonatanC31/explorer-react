@@ -2,6 +2,8 @@
 
 Fecha de revisión: 3 de diciembre de 2026. Punto de partida: `26a7239`, correspondiente al avance anterior de React. Esta sesión incorpora datos asíncronos, hooks, rutas, detalle, fronteras y refactor. Pull Request: [#1](https://github.com/YonatanC31/explorer-react/pull/1).
 
+Versión de cierre: [entrega-lab-3](https://github.com/YonatanC31/explorer-react/tree/entrega-lab-3). La etiqueta identifica el commit exacto de la entrega; las instrucciones también están en `main`.
+
 ## Lista de verificación
 
 | Comprobación | Resultado | Evidencia y observación |
@@ -9,9 +11,9 @@ Fecha de revisión: 3 de diciembre de 2026. Punto de partida: `26a7239`, corresp
 | Listado y datos | Cumple en las pruebas funcionales | Se validaron 250 registros con código único y 250 banderas locales; se muestran ocho países al inicio. |
 | Búsqueda y región | Cumple | Pruebas funcionales y revisión en Vercel: `salvador` combinado con América devuelve El Salvador. |
 | Debounce | Cumple en las pruebas funcionales | No cambia el listado a los 299 ms; se actualiza a los 300 ms de la última entrada. La región se aplica inmediatamente. |
-| Carga | Cumple en las pruebas funcionales | Se muestra el mensaje y se deshabilitan los filtros mientras la petición está pendiente. |
-| Vacío | Cumple en las pruebas funcionales | Se distinguen la fuente sin registros y la búsqueda sin coincidencias. Restablecer filtros recupera el listado inicial. |
-| Error y reintento | Cumple en las pruebas funcionales | Se comprobaron HTTP 503, JSON inválido y red; un nuevo intento retira el error y presenta los resultados. |
+| Carga | Cumple | En Vercel, con latencia de prueba, se mostraron «Cargando países…» y filtros deshabilitados. [Captura](./estado-carga.png). |
+| Vacío | Cumple | `zzzzzz` mostró «No se encontraron países» en Vercel. [Captura](./estado-vacio.png). Las pruebas verificaron también fuente vacía y recuperación al restablecer filtros. |
+| Error y reintento | Cumple | Se bloqueó solo el JSON en Brave: apareció el error y «Volver a intentar». Al permitir la petición y reintentar volvió el listado. [Captura](./estado-error.png). Las pruebas cubrieron además HTTP 503 y JSON inválido. |
 | Navegación y detalle | Cumple | Se revisó en Vercel la tarjeta de El Salvador, su detalle y GTM → `/country/GT`, que muestra Guatemala. Las pruebas verificaron historial y conservación de filtros sin recargar. |
 | Parámetro y casos especiales | Cumple en las pruebas funcionales | Japan muestra ausencia de fronteras; ZZ muestra una respuesta comprensible; el código se normaliza a mayúsculas. |
 | Limpieza de efectos | Cumple en las pruebas funcionales | Al cambiar el código se cancela la señal anterior y se descarta su respuesta tardía. Al desmontar se cancela la petición vigente. |
@@ -28,8 +30,11 @@ Las 16 comprobaciones automatizadas cubren API, hooks y composición con React R
 - Escritorio, tema claro: [listado](./listado-escritorio.png).
 - Escritorio, tema oscuro: [detalle](./detalle-escritorio.png).
 - Móvil, tema oscuro: [listado](./listado-movil.png) y [detalle](./detalle-movil.png).
+- Móvil, tema claro: [carga](./estado-carga.png), [vacío](./estado-vacio.png) y [error](./estado-error.png).
 
 Se capturó la página desde las herramientas de Brave, sin incluir otras pestañas ni datos de la cuenta.
+
+Para reproducir carga y error, en DevTools → Request conditions se aplicó una regla únicamente a `https://explorer-react-lab3.vercel.app/data/countries.json`: bloqueo para el error y latencia de 30 000 ms para registrar la carga. Se comprobó la recuperación con el botón de reintento y se desactivaron las condiciones al terminar. No se modificaron los datos ni el código para producir las capturas.
 
 ## Refactor realizado
 
