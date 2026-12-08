@@ -21,7 +21,7 @@ svg { flex-shrink: 0; }
 [hidden] { display: none !important; }
 .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
 .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.skip-link { position: fixed; top: -100px; left: 16px; z-index: 10; padding: 10px 18px; border-radius: 6px; background: var(--primary); color: white; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 10; padding: 10px 18px; border-radius: 6px; background: #2563eb; color: white; }
 .skip-link:focus { top: 12px; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
