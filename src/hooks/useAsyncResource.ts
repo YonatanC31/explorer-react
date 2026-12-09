@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { AsyncResource, AsyncState } from '../types/async-state';
+import { useCallback, useEffect, useState } from "react";
+import type { AsyncResource, AsyncState } from "../types/async-state";
 
 interface ResourceSnapshot<T> {
   request: (signal: AbortSignal) => Promise<T>;
@@ -11,7 +11,7 @@ export function useAsyncResource<T>(
 ): AsyncResource<T> {
   const [snapshot, setSnapshot] = useState<ResourceSnapshot<T>>({
     request,
-    state: { status: 'loading' },
+    state: { status: "loading" },
   });
   const [attempt, setAttempt] = useState(0);
 
@@ -20,15 +20,19 @@ export function useAsyncResource<T>(
     let active = true;
     void request(controller.signal).then(
       (data) => {
-        if (active) setSnapshot({ request, state: { status: 'success', data } });
+        if (active)
+          setSnapshot({ request, state: { status: "success", data } });
       },
       (error: unknown) => {
         if (!active || controller.signal.aborted) return;
         setSnapshot({
           request,
           state: {
-            status: 'error',
-            error: error instanceof Error ? error : new Error('Ocurrió un error inesperado.'),
+            status: "error",
+            error:
+              error instanceof Error
+                ? error
+                : new Error("Ocurrió un error inesperado."),
           },
         });
       },
@@ -39,10 +43,14 @@ export function useAsyncResource<T>(
     };
   }, [request, attempt]);
 
-  function retry(): void {
-    setSnapshot({ request, state: { status: 'loading' } });
+  const retry = useCallback((): void => {
+    setSnapshot({ request, state: { status: "loading" } });
     setAttempt((previous) => previous + 1);
-  }
+  }, [request]);
 
-  return { state: snapshot.request === request ? snapshot.state : { status: 'loading' }, retry };
+  return {
+    state:
+      snapshot.request === request ? snapshot.state : { status: "loading" },
+    retry,
+  };
 }

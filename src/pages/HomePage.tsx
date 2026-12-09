@@ -30,7 +30,7 @@ export function HomePage({ countries: { state, retry }, search, onSelect }: Home
       >
         <p>Consulte sus datos y encuentre países por nombre o región.</p>
       </Header>
-      <section id="paises" aria-label="Listado de países" aria-busy={state.status === 'loading'}>
+      <section id="paises" tabIndex={-1} aria-label="Listado de países" aria-busy={state.status === 'loading'}>
         {state.status === 'loading' ? (
           <LoadingState />
         ) : state.status === 'error' ? (

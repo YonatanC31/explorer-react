@@ -1,9 +1,15 @@
-import { Route, Routes } from 'react-router-dom';
-import { AppLayout } from '../components/organisms/AppLayout';
-import { HomePage } from '../pages/HomePage';
-import type { HomePageProps } from '../pages/HomePage';
-import { CountryDetailPage } from '../pages/CountryDetailPage';
-import { NotFoundPage } from '../pages/NotFoundPage';
+import { lazy } from "react";
+import { Route, Routes } from "react-router-dom";
+import { AppLayout } from "../components/organisms/AppLayout";
+import type { HomePageProps } from "../pages/HomePage";
+import { HomePage } from "../pages/HomePage";
+import { NotFoundPage } from "../pages/NotFoundPage";
+
+const CountryDetailPage = lazy(() =>
+  import("../pages/CountryDetailPage").then((module) => ({
+    default: module.CountryDetailPage,
+  })),
+);
 
 export function AppRoutes(props: HomePageProps) {
   return (
