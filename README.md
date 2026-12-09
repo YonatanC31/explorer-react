@@ -41,15 +41,3 @@ pnpm run build
 pnpm run preview
 ```
 
-Lint y build completados. El 8 de diciembre de 2026 pasaron las 20 comprobaciones funcionales en una copia temporal limpia. `.gitignore` excluye `node_modules`, `dist` y `.vercel`.
-
-- [Versión del tercer parcial: entrega-parcial-3](https://github.com/YonatanC31/explorer-react/tree/entrega-parcial-3) y [revisión de cambios](https://github.com/YonatanC31/explorer-react/pull/2).
-- [Informe del parcial](./evidencias/parcial-3/informe.pdf): WCAG 2.2, teclado, contraste, capturas de móvil y tablet y resultados de WAVE, axe y Lighthouse.
-- [Lighthouse móvil en producción](./evidencias/parcial-3/lighthouse-publico-movil.json): rendimiento **90**, accesibilidad **100**, buenas prácticas **100** y SEO **100**, el 8 de diciembre de 2026. La comparación local [antes](./evidencias/parcial-3/lighthouse-local-antes.json) y [después](./evidencias/parcial-3/lighthouse-local-despues.json) distingue los resultados de cada entorno.
-- WAVE: sin errores, errores de contraste ni alertas en listado y detalle. axe DevTools: cero incidencias automáticas con WCAG 2.2 AA en ambas vistas. Métodos y límites documentados en el informe.
-- [Aplicación en Vercel](https://explorer-react-lab3.vercel.app/). Se verificaron el acceso directo y la recarga del detalle.
-- [Laboratorio anterior: entrega-lab-3](https://github.com/YonatanC31/explorer-react/tree/entrega-lab-3), con sus [comprobaciones](./evidencias/verificacion.md). La etiqueta conserva la versión entregada.
-
-El video de tres minutos con narración se entrega en Canvas junto con el PDF y los enlaces del proyecto.
-
-![Explorer App en escritorio](./evidencias/parcial-3/listado-publico.png)
